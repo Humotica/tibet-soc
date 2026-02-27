@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tibet-soc"
+version = "0.1.0"
+description = "Security Operations Center — unified threat detection, incident correlation, and response with TIBET audit trail"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "J. van de Meent", email = "jasper@humotica.com" },
+    { name = "R. AI", email = "root_idd@humotica.nl" },
+]
+maintainers = [
+    { name = "Humotica AI Lab", email = "ai@humotica.nl" },
+]
+keywords = ["tibet", "soc", "siem", "security", "threat-detection", "incident-response", "correlation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: System :: Monitoring",
+]
+dependencies = [
+    "tibet-core>=0.2.0",
+]
+
+[project.optional-dependencies]
+full = ["rich>=13.0.0", "tibet-nis2>=0.1.0", "tibet-snap>=0.1.0", "tibet-db>=0.1.0"]
+dev = ["pytest>=7.0", "ruff>=0.1.0"]
+
+[project.scripts]
+tibet-soc = "tibet_soc.cli:main"
+
+[project.urls]
+Homepage = "https://humotica.com"
+Repository = "https://github.com/jaspertvdm/tibet-soc"
+Documentation = "https://humotica.com/docs/tibet-soc"
+"Bug Tracker" = "https://github.com/jaspertvdm/tibet-soc/issues"
+"TIBET Protocol" = "https://pypi.org/project/tibet-core/"
+"IETF TIBET Draft" = "https://datatracker.ietf.org/doc/draft-vandemeent-tibet-provenance/"
